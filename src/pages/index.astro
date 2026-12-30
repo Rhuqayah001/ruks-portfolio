@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import Button from '../components/Button.astro';
+import WildWaysLinks from '../components/WildWaysLinks.astro';
 import Preview from '../components/Preview.astro';
 import Columns from '../components/Columns.astro';
 import {projects,services} from '../content';
@@ -40,7 +41,7 @@ const wild=projects[2];
         <span class="label">Design evolution</span><h2>Where I started</h2>
         <p class="large">WildWays was my first Figma project — a group capstone from 2025 where I contributed significantly to the design work. It represents my early experience with interface design, and a useful reference point for how my design judgement has developed since.</p>
         <dl>{[['Project','WildWays — travel & adventure website'],['Year','2025'],['Type','Group capstone project · my first Figma project']].map(([key,value])=><div><dt class="label">{key}</dt><dd>{value}</dd></div>)}</dl>
-        <Button kind="secondary" href="/wildways/#screens">{wild.links[0][0]}</Button>
+        <WildWaysLinks home />
         <span class="pending"><img src="/db42cd2c4022a87d.svg" width="9" alt=""/>Awaiting redesign</span>
       </div>
       <div class="reveal">

@@ -94,6 +94,10 @@ export const projects = [
         "#screens"
       ],
       [
+        "View prototype",
+        "https://www.figma.com/proto/bwz4ETAMbLcRnin7YhNnE7/Lumora-Verify?page-id=61%3A1348&node-id=213-3637&scaling=scale-down&content-scaling=fixed"
+      ],
+      [
         "Live site",
         "https://lumora-gold.vercel.app/"
       ]
@@ -160,6 +164,10 @@ export const projects = [
       [
         "View screens",
         "#screens"
+      ],
+      [
+        "Preview in Figma",
+        "https://www.figma.com/proto/UcnTB1d9kkgZTcoDuPZkfX/Compssa-Hostel-Hub?page-id=0%3A1&node-id=11-2020&scaling=scale-down&content-scaling=fixed"
       ]
     ]
   },
@@ -232,6 +240,10 @@ export const projects = [
       [
         "View original screens",
         "#screens"
+      ],
+      [
+        "View prototype",
+        "https://www.figma.com/proto/HVkjiHzz8SksAgUdBgR5lG/Travel-and-Adventure?page-id=77%3A1665&node-id=120-1696&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=77%3A2606"
       ]
     ]
   }

@@ -16,6 +16,7 @@ const nav = [['Work','/#work'],['About','/about/'],['AI Design','/ai-product-des
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{title} | Rukayat Fashina</title>
   <meta name="description" content={description}/>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" href="/1d013270566be107.svg" type="image/svg+xml"/>
   <script is:inline>
     let preference;

@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import Button from '../components/Button.astro';
+import WildWaysLinks from '../components/WildWaysLinks.astro';
 import Preview from '../components/Preview.astro';
 import Device from '../components/Device.astro';
 import {projects} from '../content';
@@ -16,7 +17,7 @@ const wild=p.slug==='wildways';
     <div class="category"><img src="/f68704ccb1589e92.svg" width="10" alt=""/>{p.category}</div>
     <h1>{p.title}</h1><p class="large">{p.description}</p>
     <span class="pill"><img width="8" src={wild?'/db42cd2c4022a87d.svg':'/619f6107b75e1a93.svg'} alt=""/>{p.status}</span>
-    {wild&&<Button kind="secondary" href={p.links[0][1]}>{p.links[0][0]}</Button>}
+    {wild&&<WildWaysLinks />}
     <dl>{p.facts.map(([key,value])=><div><dt class="label">{key}</dt><dd>{value}</dd></div>)}</dl>
   </section>
   <div class="container feature"><Preview project={p}/></div>
