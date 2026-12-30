@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+import Portrait from '../components/Portrait.astro';
+import Timeline from '../components/Timeline.astro';
+import {about} from '../content';
+---
+<Layout title="About" description={about.intro} active="About" callout>
+  <section class="container lead profile">
+    <div><span class="label">About</span>
+      <h1>A little about me<span class="yellow">.</span></h1>
+      <p class="large blue">Product Designer · UI/UX Designer · AI Product Design Enthusiast</p>
+      <p class="large">{about.intro}</p>
+    </div>
+    <Portrait/>
+  </section>
+  {about.bio.map(([title,body],i)=><section class="ruled">
+    <div class="container bio"><div><span class="label">0{i+1}</span><h2>{title}</h2></div><p class="large reveal">{body}</p></div>
+  </section>)}
+  <section class="dark"><div class="container section"><span class="label yellow">Design philosophy</span><blockquote class="reveal">{about.quote}</blockquote></div></section>
+  <section class="brand"><div class="container bio section">
+    <div><span class="label">04</span><h2>Skills and tools</h2></div>
+    <div><span class="label">Product design</span><ul class="tags">{about.skills.map(text=><li>{text}</li>)}</ul>
+      <span class="label">Tools · yellow = AI-assisted</span><ul class="tags software">{about.tools.map((text,i)=><li class:list={{highlight:i>=2&&i<=4}}>{text}</li>)}</ul>
+    </div>
+  </div></section>
+  <section class="container bio"><div><span class="label">05</span><h2>Learning and development</h2></div><Timeline rows={about.timeline}/></section>
+</Layout>

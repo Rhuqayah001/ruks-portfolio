@@ -1,0 +1,12 @@
+---
+const { href, kind = 'primary' } = Astro.props;
+const icons = {primary:'/f1cc9825a1355786.svg', secondary:'/73f01061c1219656.svg', inverse:'/39549f4509e83b86.svg', outline:'/0c796510107134d3.svg'};
+---
+<a class:list={['button',kind]} href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer">
+  <slot /><span class="arrow" aria-hidden="true">
+    <img src={icons[kind as keyof typeof icons]} width="16" height="16" alt=""/>
+    {kind==='primary' && <img class="night" src="/8c7234c229699a85.svg" width="16" height="16" alt=""/>}
+    {kind==='secondary' && <img class="night" src="/bf43d4fa59148cbd.svg" width="16" height="16" alt=""/>}
+    {kind!=='primary' && <img class="hot" src={kind==='secondary'?'/7f69d5e128e30361.svg':kind==='inverse'?'/5f4231746fd89aad.svg':'/39549f4509e83b86.svg'} width="16" height="16" alt=""/>}
+  </span>
+</a>

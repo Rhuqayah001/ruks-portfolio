@@ -1,0 +1,7 @@
+---
+interface Props { rows: string[][] }
+const {rows}=Astro.props;
+---
+<div class="timeline">
+  {rows.map(([date,title,description])=><article class="reveal"><span>{date}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}
+</div>

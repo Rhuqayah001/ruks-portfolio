@@ -1,0 +1,97 @@
+.lead {min-height:813px;padding-block:96px 80px;display:grid;align-items:center;grid-template-columns:1fr 32.7%;gap:6.41%}
+.lead .label+h1 {margin-block:32px}
+.lead .large {color:var(--text);max-width:640px}
+.lead .blue {color:var(--blue)}
+.lead p+p {margin-top:24px}
+.portrait { --offset:28px;position:relative;aspect-ratio:3/4;background:white;border-radius:16px;margin:0 var(--offset) var(--offset) 0;box-shadow:var(--offset) var(--offset) var(--cobalt)}
+.portrait:after {content:"";position:absolute;left:6.67%;top:-5px;width:15%;height:10px;background:var(--yellow);border-radius:8px}
+.portrait div {position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.portrait img {position:absolute;inset:-36.88% -20% -3.13%;width:140%;max-width:none;height:140%;object-fit:cover}
+.ruled {border-top:1px solid var(--border)}
+.bio {grid-template-columns:24.04% 1fr;gap:min(4.45vw,64px)}
+.bio .label+h2 {margin-top:8px}
+.profile {gap:7.69%}
+.bio:not(.section) {padding-block:72px}
+.bio h2,.practice h3,.questions li {font:700 30px/38px var(--display);letter-spacing:-.01em}
+.bio .large {color:var(--text)}
+.tags {display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.tags+.label {margin-top:36px}
+.tags li {border-radius:100px;background:white;color:var(--cobalt);padding:9px 16px;font:500 15px/20px var(--body)}
+.software li {color:white;background:none;border:1px solid #ffffff80}
+.software .highlight {background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.timeline article {display:grid;grid-template-columns:22.62% 1fr;gap:min(4vw,48px);border-top:1px solid var(--border);padding-block:24px}
+.timeline article>span {color:var(--muted)}
+.timeline h3 {font-size:22px;line-height:30px;letter-spacing:-.003em;margin-bottom:6px}
+.contact {grid-template-columns:1fr 40.7%;gap:5.77%;padding-block:43px}
+.contact .large,.ai .large {color:var(--muted);max-width:560px}
+.contact .opportunities {display:flex;align-items:start;gap:12px;margin-block:32px 40px;color:var(--text)}
+.opportunities img {margin-top:5px}
+.online {grid-template-columns:32% 1fr;padding-block:112px}
+.online h2,.practice h2 {font-size:44px;line-height:50px;letter-spacing:-.02em}
+.online a {display:grid;grid-template-columns:19% 1fr auto;align-items:center;border-bottom:1px solid var(--border);padding-block:17px}
+.online strong {font:700 22px/30px var(--display);letter-spacing:-.003em}
+.online a {transition:background-color .2s,padding .2s,border-radius .2s}
+.online a:is(:hover,:active,:focus-visible) {background:var(--subtle);border-color:transparent;border-radius:8px;padding-inline:20px}
+.online .label {color:var(--muted)}
+.online .jump {position:static;border:1px solid var(--border);background:var(--surface);width:44px;height:44px}
+.online a:is(:hover,:active,:focus-visible) strong {color:var(--blue)}
+.ai {display:flex;flex-direction:column;align-items:start;justify-content:center;gap:32px}
+.ai .label+h1 {margin:0;max-width:1100px}
+.ai .large {max-width:680px}
+.course h2+p,.workflow h2+p {margin-top:24px}
+.course dl div {grid-template-columns:30% 1fr;padding-block:22px;font-size:21px;line-height:32px;gap:16px}
+.course dl div:first-child dd {color:var(--yellow)}
+.ai .pill {font:500 15px/20px var(--body)}
+@media(min-width:1001px){
+  .ai~.contact-panel h2 {font-size:min(5.556vw,80px);line-height:1.05;letter-spacing:-.035em}
+}
+.workflow .columns {gap:40px}
+.questions ol {margin-top:56px}
+.questions li {display:flex;align-items:center;gap:80px;border-top:1px solid var(--border);padding-block:32px}
+.practice>div {margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.practice article {padding:32px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.practice h3 {margin-bottom:12px}
+.journey .timeline {margin-top:48px}
+.journey article {grid-template-columns:16% 1fr;padding-block:28px}
+@media(min-width:601px) and (max-width:1000px){
+  .lead.contact {grid-template-columns:1fr min(48vw,364px);gap:36px 32px;align-items:start;padding-block:56px 80px}
+  .contact>div:first-child {display:contents}
+  .contact :is(h1,.eyebrow,p) {grid-column:1/-1}
+  .contact .label+h1,.contact .opportunities {margin:0}
+  .contact .actions {flex-direction:column;align-items:start}
+  .contact .portrait {width:calc(100% - 24px);--offset:24px}
+  .profile .portrait {width:340px;--offset:20px}
+  blockquote {font-size:44px;line-height:50px;letter-spacing:-.02em}
+  .practice h2 {font-size:min(7.82vw,60px);line-height:1.067;letter-spacing:-.025em}
+}
+@media(max-width:1000px){
+  .lead {grid-template-columns:1fr;gap:48px;min-height:auto;padding-block:88px}
+  .lead .large {max-width:none}
+  .portrait {width:min(480px,calc(100% - var(--offset)))}
+  .bio,.online {grid-template-columns:1fr}
+  .ai {min-height:680px;gap:32px}
+  .workflow .columns {grid-template-columns:1fr 1fr}
+  .practice p {font:15px/24px var(--body)}
+  .questions li {gap:32px}
+}
+@media(max-width:600px){
+  .lead {padding-block:60px;gap:40px}
+  .portrait {--offset:18px}
+  .profile .portrait {max-width:300px}
+  .ai .pill,.timeline article>span {font:14px/20px var(--body)}
+  .bio,.timeline article,.journey article,.practice>div,.workflow .columns,.course dl div {grid-template-columns:1fr}
+  .bio {gap:24px}
+  .bio:not(.section) {padding-block:48px}
+  .timeline article {gap:8px}
+  .contact .large {font-size:21px;line-height:32px}
+  .online {padding-block:64px;gap:32px}
+  .online a {grid-template-columns:1fr auto;gap:6px}
+  .online strong {font:400 min(4.36vw,17px)/28px var(--body);letter-spacing:0}
+  .online a:is(:hover,:active,:focus-visible) {padding-inline:8px}
+  .online .jump {grid-column:2;grid-row:1/3}
+  .online h2,.practice h2 {font-size:32px;line-height:38px}
+  .course dl div {gap:8px;font:17px/28px var(--body)}
+  .questions li {display:grid;gap:12px;padding-block:24px}
+  .practice article {padding:24px}
+  .practice h3,.questions li {font-size:22px;line-height:30px;letter-spacing:-.003em}
+}

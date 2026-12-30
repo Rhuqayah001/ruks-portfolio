@@ -1,0 +1,10 @@
+---
+interface Props { items: string[][] }
+const {items}=Astro.props;
+---
+<div class="columns">
+  {items.map(([title,body],i)=><article>
+    <span class="label">0{i+1}</span><h3>{title}</h3><p>{body}</p>
+    {i===2 && items.length===3 && <a class="text-link" href="/ai-product-design/">Explore AI product design <img width="16" src="/8906082e3fab1bff.svg" alt=""/></a>}
+  </article>)}
+</div>

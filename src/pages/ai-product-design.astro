@@ -1,0 +1,26 @@
+---
+import Layout from '../components/Layout.astro';
+import Timeline from '../components/Timeline.astro';
+import Columns from '../components/Columns.astro';
+import {ai} from '../content';
+---
+<Layout title="AI Product Design" description={ai.intro} active="AI Design" callout>
+  <section class="container lead ai">
+    <span class="label">AI product design</span>
+    <h1><span class="blue">Exploring</span> the future of product design.</h1>
+    <p class="large">{ai.intro}</p><span class="pill"><img src="/f68704ccb1589e92.svg" alt="" width="10"/>{ai.status}</span>
+  </section>
+  <section class="dark"><div class="container section course">
+    <div><span class="label yellow">Now learning</span><h2>{ai.course}</h2><p class="large">{ai.courseIntro}</p></div>
+    <dl>{ai.details.map(([key,value])=><div><dt class="label">{key}</dt><dd>{value}</dd></div>)}</dl>
+  </div></section>
+  <section class="container section workflow"><span class="label">Workflow</span><h2>How I work with AI tools</h2><p class="large">{ai.workflow}</p><Columns items={ai.tools}/></section>
+  <section class="surface"><div class="container section questions">
+    <span class="label">Curiosities</span><h2>Questions I’m exploring</h2>
+    <ol>{ai.questions.map((question,i)=><li class="reveal"><span class="label">0{i+1}</span>{question}</li>)}</ol>
+  </div></section>
+  <section class="ruled"><div class="container section practice"><span class="label">Experiments & concepts</span><h2>What I’m building toward</h2>
+    <div>{ai.areas.map(([title,body])=><article class="reveal"><h3>{title}</h3><p>{body}</p></article>)}</div>
+  </div></section>
+  <section class="ruled"><div class="container section journey"><span class="label">Journey</span><h2>My AI learning path</h2><Timeline rows={ai.timeline}/></div></section>
+</Layout>

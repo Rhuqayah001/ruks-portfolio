@@ -1,0 +1,20 @@
+---
+const {slug,src,alt,index,mode='gallery'}=Astro.props;
+const dots = {
+  card: [['/d65b2c814a6b3336.svg','/0ebefe479cb250c8.svg','/774fbaa829d6cf11.svg'],['/529ba165bb65908b.svg','/45744439c37289ab.svg','/023fe7c280451882.svg']],
+  hero: [['/0345da38fbe0d0a3.svg','/354958e3eedaef57.svg','/8a505fde09a073c9.svg'],['/2193716bcc56e9b9.svg','/40c5b59832fb4c79.svg','/616541fcfe9e2b59.svg']],
+  gallery: [['/542c0c43cd4af150.svg','/78899e3e416b4b2b.svg','/5670cd33703d4353.svg']]
+};
+const mobile = ['/2fd7dad0e459ce2d.svg','/f12b8f0be935581e.svg','/24421bcb4961fc7e.svg'];
+const controls=dots[mode as keyof typeof dots][mode==='gallery'?0:index];
+---
+<div class:list={['device',slug==='lumora'?'phone':slug==='wildways'?'original':'browser']}>
+  {slug==='compssa-hostel-hub' && <div class="bar">
+    {controls.map((dot,i)=><picture>
+      {mode!=='gallery' && <source media="(max-width:600px)" srcset={index?dots.card[1][i]:mobile[i]}/>}
+      {mode==='hero' && <source media="(max-width:1000px)" srcset={dots.card[index][i]}/>}
+      <img alt="" src={dot}/>
+    </picture>)}
+  </div>}
+  <img class="screen" loading={mode==='hero'?'eager':'lazy'} src={'/'+src} alt={alt}/>
+</div>

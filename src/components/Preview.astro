@@ -1,0 +1,19 @@
+---
+import Device from './Device.astro';
+import type { projects } from '../content';
+interface Props { project: typeof projects[number], card?:boolean }
+const {project,card}=Astro.props;
+---
+<div class:list={['preview',project.slug,card?'card':'mockup']}>
+  <div class="scene">
+    {project.preview.map((src,index)=><Device slug={project.slug} src={src} index={index} mode={card?'card':'hero'} alt={project.title+' — '+(project.slug==='lumora'?['Home','QR scanner']:project.slug==='wildways'?['Desktop','Mobile']:['Student login','Admin dashboard'])[index]}/>)}
+  </div>
+  {card&&<>
+    <span class="pill"><img src="/619f6107b75e1a93.svg" alt="" width="8"/>{project.status}</span>
+    <span class="jump">
+      <img src="/7d34c7a99b7147d9.svg" width="20" alt=""/>
+      <img class="night" src="/a84f58b521313a6a.svg" width="20" alt=""/>
+      <img class="hot" src="/0833f2cde615c25e.svg" width="20" alt=""/>
+    </span>
+  </>}
+</div>

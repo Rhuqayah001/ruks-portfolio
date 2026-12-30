@@ -1,0 +1,22 @@
+---
+import Layout from '../components/Layout.astro';
+import Portrait from '../components/Portrait.astro';
+import Button from '../components/Button.astro';
+import {contact,socials,resume} from '../content';
+---
+<Layout title="Contact" active="Contact" description={contact.opportunities}>
+  <section class="container lead contact">
+    <div>
+      <div class="label eyebrow"><img width="12" alt="" src="/5a5f4f5fee18e5a1.svg"/>Contact</div>
+      <h1>Let’s create something <span class="blue">meaningful</span> together<span class="yellow">.</span></h1>
+      <p class="large">{contact.intro}</p>
+      <p class="opportunities"><img width="10" alt="" src="/4fd08b710cb814a4.svg"/>{contact.opportunities}</p>
+      <div class="actions"><Button href={socials[0][1]}>Email me</Button><Button kind="secondary" href={resume}>View resume</Button></div>
+    </div>
+    <Portrait/>
+  </section>
+  <section class="surface"><div class="container online">
+    <div><span class="label">Find me online</span><h2 class="accent">Say hello, or take a look at my work and code.</h2></div>
+    <div>{socials.map(([label,href])=><a class="reveal" href={href} target={href.startsWith('https:')?'_blank':undefined} rel="noopener noreferrer"><span class="label">{label}</span><strong>{href.replace(/^(https:\/\/(www\.)?|mailto:)|\/$/g,'')}</strong><span class="jump"><img alt="" width="20" src="/7d34c7a99b7147d9.svg"/><img class="night" width="20" alt="" src="/a84f58b521313a6a.svg"/><img class="hot" width="20" alt="" src="/0833f2cde615c25e.svg"/></span></a>)}</div>
+  </div></section>
+</Layout>
